@@ -7,6 +7,9 @@
 - [User Guide](User_Guide.md)  
   Step-by-step instructions for installing, configuring, and using the application.
 
+- [Architecture Diagrams](architecture diagrams)  
+  An architecture diagram shows how a system’s components interact to deliver its functionality.
+
 ---
 
 ## 🐳 Docker Deployment
