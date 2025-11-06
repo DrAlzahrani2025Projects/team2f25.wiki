@@ -1,4 +1,5 @@
 CSUSB Internship Finder – User Guide
+
 🧭 Overview
 
 CSUSB Internship Finder is an AI-powered agent designed to automatically fetch and recommend internship opportunities from the California State University, San Bernardino (CSUSB) website and other developer portals.
