@@ -110,12 +110,18 @@ If nothing matches, the assistant suggests broader searches.
 ##  Troubleshooting
 **Port already in use (0.0.0.0:5002)**  
 Change port mapping: `-p 5003:5002`
+***
+
 
 **No results found**  
 Try broader keywords or remove filters.
 
+***
+
 **Network error**  
 Check your internet; the app auto-retries temporary failures.
+
+***
 
 ---
 
@@ -168,22 +174,17 @@ docker rmi team2f25-streamlit
 ##  FAQ
 * **What data leaves my machine?**  
 Only your search queries to the CSUSB site; no personal data is stored.
-***
 
 
 * **Does it support REST APIs?**  
 No — this is a Streamlit web app for browser use.
-***
 
 
 * **Can I change the number of results?**  
 Yes — say “show 5 internships” (default 10).
-***
-
 
 * **Can I filter by type?**  
 Yes — “paid”, “remote”, “on-campus”, or “volunteer”.
-***
 
 
 ---
