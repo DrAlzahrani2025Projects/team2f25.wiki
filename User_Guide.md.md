@@ -11,13 +11,9 @@ It helps students quickly find relevant opportunities by field, semester, and ty
 ## Key features
 
 💬 Natural chat to refine internship field, type (paid, remote, on-campus), and time frame
-
 🔍 Smart filtering for majors, departments, and locations
-
 📅 Supports semester or season-based searches (e.g., “Spring 2025”, “next summer”)
-
 📋 Results table with Title, Department, Type, Location, and 🔗 direct link
-
 💡 Suggestions when no results match your criteria
 
 ## Prerequisites
@@ -26,11 +22,11 @@ This guide focuses on running the app with Docker.
 
 You’ll need:
 
-> > * Docker Desktop
+ * Docker Desktop
 
-> > * Internet connection to access CSUSB internship listings
+ * Internet connection to access CSUSB internship listings
 
-> > * On Windows, using WSL2 is recommended for smoother Docker integration
+ * On Windows, using WSL2 is recommended for smoother Docker integration
 
 ## Run with Docker
 
