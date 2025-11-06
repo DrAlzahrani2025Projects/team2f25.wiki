@@ -106,20 +106,15 @@ You can specify:
 ---
 
 ##  Troubleshooting
-**Port already in use (0.0.0.0:5002)**  
+* **Port already in use (0.0.0.0:5002)**  
 Change port mapping: `-p 5003:5002`
-***
 
-
-**No results found**  
+* **No results found**  
 Try broader keywords or remove filters.
 
-***
 
-**Network error**  
+* **Network error**  
 Check your internet; the app auto-retries temporary failures.
-
-***
 
 ---
 
