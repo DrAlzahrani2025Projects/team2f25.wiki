@@ -91,11 +91,9 @@ You can specify:
 - “Fall internships”   •  “Any time”
 
 ### Results
-The app displays a table:
-
-| Title | Department | Type | Location | 🔗 Link |
-
-If nothing matches, the assistant suggests broader searches.
+* The app displays a table:
+>  > Title | Department | Type | Location | 🔗 Link |
+* If nothing matches, the assistant suggests broader searches.
 
 ---
 
