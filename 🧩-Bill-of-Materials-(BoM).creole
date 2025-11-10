@@ -1,4 +1,4 @@
-1. Software Components
+**1. Software Components**
 
 | Category                  | Component                                    | Description / Function                                                               | Source                                  |
 | **Frontend**              | `Streamlit`                                  | Builds the interactive web UI for the Internship Finder.                             | Python package                          |
@@ -13,7 +13,7 @@
 | **Security**              | `Burp Suite CE`, `OWASP ZAP`, `Docker Scout` | Required for vulnerability scanning and mitigation reports.                          | Course requirement                      |
 | **Data Storage**          | `Parquet` & `JSON`                           | Used for caching internship listings and resumes.                                    | `app.py`                                |
 
-2. AI/LLM Tools
+**2. AI/LLM Tools**
 
 | Tool                   | Purpose                                                         | Configuration                                        |
 | **Ollama**             | Local LLM inference engine. Required for LangChain integration. | Default host: `http://127.0.0.1:11434`               |
@@ -21,7 +21,7 @@
 | **LangChain**          | Provides structured prompt templates and model chaining.        |                                                      |
 | **Alternative Models** | Gemini, ChatGPT, Perplexity, Grok                               | Suggested generative AI tools per course spec.       |
 
-3. Project Infrastructure
+**3. Project Infrastructure**
 
 | Layer               | Tool / Service               | Purpose                                                                      |
 | **Version Control** | GitHub                       | Required for storing all project code, documentation, and Docker setup.      |
@@ -29,24 +29,23 @@
 | **IDE**             | Visual Studio Code           | Recommended IDE for Python + Docker development.                             |
 | **Collaboration**   | Slack / Zoom / Google Sheets | Used for team communication and progress tracking.                           |
 
-4. Documentation Artifacts
+**4. Documentation Artifacts**
 
 | Deliverable                                   | Description                                                   | Responsible Category |
-| --------------------------------------------- | ------------------------------------------------------------- | -------------------- |
 | **Software Requirements Specification (SRS)** | Defines detailed software features and use cases.             | Documentation Team   |
 | **Architecture & Low-Fidelity Diagrams**      | Describes the structure of LLM pipeline, backend API, and UI. | Documentation Team   |
 | **Progress Sheet**                            | Weekly Scrum tracking document.                               | Project Manager      |
 | **Wiki / README.md**                          | Explains repository contents and setup steps.                 | Documentation Team   |
 | **Burp & ZAP Reports**                        | Security vulnerability documentation.                         | Infrastructure Team  |
 
-5. Hardware / Environment
+**5. Hardware / Environment**
 
 | Component         | Purpose                                      | Requirement                     |
 | **Local Machine** | Development / Testing                        | ≥8 GB RAM, Docker installed     |
 | **Server**        | Deployment                                   | CSUSB CSE VM with Docker Engine |
 | **Network**       | Internet access for Playwright & CSUSB sites | Required for scraping           |
 
-6. Course-Required Links (For Validation & Reference)
+**6. Course-Required Links (For Validation & Reference)**
 
 CSUSB Internship & Careers Page
 GitHub Team Repository
@@ -55,7 +54,7 @@ OWASP ZAP Docs
 Docker Scout Docs
 SRS Template (GMU)
 
-7. Team Composition (from Project Guidelines)
+**7. Team Composition (from Project Guidelines)**
 
 | Role                      | Quantity | Responsibilities                                       | Source |
 | UI Developers             | 2        | Streamlit interface, CSS styling, animations           |        |
@@ -64,14 +63,14 @@ SRS Template (GMU)
 | Project Manager           | 1        | Weekly reporting, progress tracking                    |        |
 
 
-8. Security and Compliance Requirements
+**8. Security and Compliance Requirements**
 
 Implement rate limiting (≤10 queries/minute)
 Conduct vulnerability scans with Burp Suite CE and ZAP
 Fix all detected vulnerabilities
 Include Docker Scout report for image security
 
-9. Key Scripts
+**9. Key Scripts**
 
 | File                    | Purpose                                     |
 | `app.py`                | Streamlit frontend app                      |
