@@ -24,7 +24,6 @@
 3. Project Infrastructure
 
 | Layer               | Tool / Service               | Purpose                                                                      |
-| ------------------- | ---------------------------- | ---------------------------------------------------------------------------- |
 | **Version Control** | GitHub                       | Required for storing all project code, documentation, and Docker setup.      |
 | **Deployment**      | CSUSB CSE Web Server         | Target deployment: `https://sec.cse.csusb.edu/team4f25` (Internship Finder). |
 | **IDE**             | Visual Studio Code           | Recommended IDE for Python + Docker development.                             |
@@ -43,7 +42,6 @@
 5. Hardware / Environment
 
 | Component         | Purpose                                      | Requirement                     |
-| ----------------- | -------------------------------------------- | ------------------------------- |
 | **Local Machine** | Development / Testing                        | ≥8 GB RAM, Docker installed     |
 | **Server**        | Deployment                                   | CSUSB CSE VM with Docker Engine |
 | **Network**       | Internet access for Playwright & CSUSB sites | Required for scraping           |
@@ -60,7 +58,6 @@ SRS Template (GMU)
 7. Team Composition (from Project Guidelines)
 
 | Role                      | Quantity | Responsibilities                                       | Source |
-| ------------------------- | -------- | ------------------------------------------------------ | ------ |
 | UI Developers             | 2        | Streamlit interface, CSS styling, animations           |        |
 | Business Logic Developers | 2        | LLM integration, query parsing, backend logic          |        |
 | Backend Developer         | 1        | FastAPI endpoints, Playwright navigation, Docker setup |        |
@@ -77,7 +74,6 @@ Include Docker Scout report for image security
 9. Key Scripts
 
 | File                    | Purpose                                     |
-| ----------------------- | ------------------------------------------- |
 | `app.py`                | Streamlit frontend app                      |
 | `backend_navigator.py`  | FastAPI backend LLM-guided crawler          |
 | `scraper.py`            | Internship page scraper                     |
