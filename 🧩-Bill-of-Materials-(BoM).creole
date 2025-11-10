@@ -1,0 +1,90 @@
+1. Software Components
+
+| Category                  | Component                                    | Description / Function                                                               | Source                                  |
+| **Frontend**              | `Streamlit`                                  | Builds the interactive web UI for the Internship Finder.                             | Python package                          |
+| **Backend**               | `FastAPI`                                    | Provides API endpoints for navigation, scraping, and LLM queries.                    | `main.py`, `backend_navigator.py`       |
+| **Scraping & Automation** | `Playwright`                                 | Handles dynamic web scraping (JS-heavy pages).                                       | `playwright_fetcher.py`, `scraper.py`   |
+|                           | `BeautifulSoup4`                             | Parses HTML content to extract links and text.                                       | `scraper.py`, `playwright_fetcher.py`   |
+| **LLM Integration**       | `LangChain` + `langchain_ollama`             | Interfaces with local Ollama LLM models for reasoning, extraction, and conversation. | All major scripts                       |
+| **Data Management**       | `Pandas`                                     | Manages scraped internship data, caching, and CSV/Parquet output.                    | `scraper.py`, `app.py`                  |
+| **Containerization**      | `Docker`                                     | Containerizes the web app for deployment.                                            | `Dockerfile`, `entrypoint.sh`           |
+| **Runtime Environment**   | `Python 3.10+`                               | Main programming language for the project.                                           | Required environment                    |
+| **PDF & DOCX Parsing**    | `PyPDF`, `python-docx`                       | Used for resume parsing features.                                                    | `resume_parser.py`, `resume_manager.py` |
+| **Security**              | `Burp Suite CE`, `OWASP ZAP`, `Docker Scout` | Required for vulnerability scanning and mitigation reports.                          | Course requirement                      |
+| **Data Storage**          | `Parquet` & `JSON`                           | Used for caching internship listings and resumes.                                    | `app.py`                                |
+
+2. AI/LLM Tools
+
+| Tool                   | Purpose                                                         | Configuration                                        |
+| **Ollama**             | Local LLM inference engine. Required for LangChain integration. | Default host: `http://127.0.0.1:11434`               |
+| **Model**              | `qwen2.5:0.5b` (default)                                        | Small local model for extraction and chat reasoning. |
+| **LangChain**          | Provides structured prompt templates and model chaining.        |                                                      |
+| **Alternative Models** | Gemini, ChatGPT, Perplexity, Grok                               | Suggested generative AI tools per course spec.       |
+
+3. Project Infrastructure
+
+| Layer               | Tool / Service               | Purpose                                                                      |
+| ------------------- | ---------------------------- | ---------------------------------------------------------------------------- |
+| **Version Control** | GitHub                       | Required for storing all project code, documentation, and Docker setup.      |
+| **Deployment**      | CSUSB CSE Web Server         | Target deployment: `https://sec.cse.csusb.edu/team4f25` (Internship Finder). |
+| **IDE**             | Visual Studio Code           | Recommended IDE for Python + Docker development.                             |
+| **Collaboration**   | Slack / Zoom / Google Sheets | Used for team communication and progress tracking.                           |
+
+4. Documentation Artifacts
+
+| Deliverable                                   | Description                                                   | Responsible Category |
+| --------------------------------------------- | ------------------------------------------------------------- | -------------------- |
+| **Software Requirements Specification (SRS)** | Defines detailed software features and use cases.             | Documentation Team   |
+| **Architecture & Low-Fidelity Diagrams**      | Describes the structure of LLM pipeline, backend API, and UI. | Documentation Team   |
+| **Progress Sheet**                            | Weekly Scrum tracking document.                               | Project Manager      |
+| **Wiki / README.md**                          | Explains repository contents and setup steps.                 | Documentation Team   |
+| **Burp & ZAP Reports**                        | Security vulnerability documentation.                         | Infrastructure Team  |
+
+5. Hardware / Environment
+
+| Component         | Purpose                                      | Requirement                     |
+| ----------------- | -------------------------------------------- | ------------------------------- |
+| **Local Machine** | Development / Testing                        | ≥8 GB RAM, Docker installed     |
+| **Server**        | Deployment                                   | CSUSB CSE VM with Docker Engine |
+| **Network**       | Internet access for Playwright & CSUSB sites | Required for scraping           |
+
+6. Course-Required Links (For Validation & Reference)
+
+CSUSB Internship & Careers Page
+GitHub Team Repository
+Burp Suite Docs
+OWASP ZAP Docs
+Docker Scout Docs
+SRS Template (GMU)
+
+7. Team Composition (from Project Guidelines)
+
+| Role                      | Quantity | Responsibilities                                       | Source |
+| ------------------------- | -------- | ------------------------------------------------------ | ------ |
+| UI Developers             | 2        | Streamlit interface, CSS styling, animations           |        |
+| Business Logic Developers | 2        | LLM integration, query parsing, backend logic          |        |
+| Backend Developer         | 1        | FastAPI endpoints, Playwright navigation, Docker setup |        |
+| Project Manager           | 1        | Weekly reporting, progress tracking                    |        |
+
+
+8. Security and Compliance Requirements
+
+Implement rate limiting (≤10 queries/minute)
+Conduct vulnerability scans with Burp Suite CE and ZAP
+Fix all detected vulnerabilities
+Include Docker Scout report for image security
+
+9. Key Scripts
+
+| File                    | Purpose                                     |
+| ----------------------- | ------------------------------------------- |
+| `app.py`                | Streamlit frontend app                      |
+| `backend_navigator.py`  | FastAPI backend LLM-guided crawler          |
+| `scraper.py`            | Internship page scraper                     |
+| `playwright_fetcher.py` | Playwright wrapper for HTML extraction      |
+| `resume_parser.py`      | Extracts structured résumé data             |
+| `resume_manager.py`     | Manages LLM résumé queries                  |
+| `query_to_filter.py`    | Converts natural language to search filters |
+| `main.py`               | FastAPI LLM microservice entrypoint         |
+| `entrypoint.sh`         | Container startup script                    |
+| `Dockerfile`            | Defines container build configuration       |
