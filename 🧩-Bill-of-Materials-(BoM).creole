@@ -16,7 +16,7 @@
 **2. AI/LLM Tools**
 
 | Tool                   | Purpose                                                         | Configuration                                        |
-| **Ollama**             | Local LLM inference engine. Required for LangChain integration. | Default host: `http://127.0.0.1:11434`               |
+| **Ollama**             | Local LLM inference engine. Required for LangChain integration. | Default host: http://127.0.0.1:11434               |
 | **Model**              | `qwen2.5:0.5b` (default)                                        | Small local model for extraction and chat reasoning. |
 | **LangChain**          | Provides structured prompt templates and model chaining.        |                                                      |
 | **Alternative Models** | Gemini, ChatGPT, Perplexity, Grok                               | Suggested generative AI tools per course spec.       |
