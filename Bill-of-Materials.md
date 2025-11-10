@@ -1,4 +1,4 @@
-<html>
+`<html>
 <body>
 <!--StartFragment--><h2 data-start="334" data-end="367">🧩 <strong data-start="340" data-end="367">Bill of Materials (BoM)</strong></h2>
 <h3 data-start="369" data-end="399">1. <strong data-start="376" data-end="399">Software Components</strong></h3>
@@ -98,4 +98,4 @@ resume_manager.py	Manages LLM résumé queries
 query_to_filter.py	Converts natural language to search filters
 main.py	FastAPI LLM microservice entrypoint
 entrypoint.sh	Container startup script
-Dockerfile	Defines container build configuration
+Dockerfile	Defines container build configuration`
