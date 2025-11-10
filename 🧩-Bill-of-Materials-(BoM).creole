@@ -47,20 +47,20 @@
 
 **6. Course-Required Links (For Validation & Reference)**
 
-CSUSB Internship & Careers Page
-GitHub Team Repository
-Burp Suite Docs
-OWASP ZAP Docs
-Docker Scout Docs
-SRS Template (GMU)
+[[https://www.csusb.edu/cse/internships-careers|CSUSB Internship & Careers Page]]
+[[https://github.com/DrAlzahrani2025Projects/team2f25|GitHub Team Repository]]
+[[https://portswigger.net/burp/documentation/desktop|Burp Suite Docs]]
+[[https://www.zaproxy.org/|OWASP ZAP Docs]]
+[[https://docs.docker.com/scout|Docker Scout Docs]]
+[[https://cs.gmu.edu/~rpettit/files/project/SRS-template.doc|SRS Template (GMU)]]
 
 **7. Team Composition (from Project Guidelines)**
 
-| Role                      | Quantity | Responsibilities                                       | Source |
-| UI Developers             | 2        | Streamlit interface, CSS styling, animations           |        |
-| Business Logic Developers | 2        | LLM integration, query parsing, backend logic          |        |
-| Backend Developer         | 1        | FastAPI endpoints, Playwright navigation, Docker setup |        |
-| Project Manager           | 1        | Weekly reporting, progress tracking                    |        |
+| Role                      | Quantity | Responsibilities                                        
+| UI Developers             | 2        | Streamlit interface, CSS styling, animations           
+| Business Logic Developers | 2        | LLM integration, query parsing, backend logic          
+| Backend Developer         | 1        | FastAPI endpoints, Playwright navigation, Docker setup 
+| Project Manager           | 1        | Weekly reporting, progress tracking                    
 
 
 **8. Security and Compliance Requirements**
@@ -69,6 +69,7 @@ Implement rate limiting (≤10 queries/minute)
 Conduct vulnerability scans with Burp Suite CE and ZAP
 Fix all detected vulnerabilities
 Include Docker Scout report for image security
+
 
 **9. Key Scripts**
 
