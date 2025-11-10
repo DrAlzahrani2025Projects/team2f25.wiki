@@ -1,5 +1,5 @@
 **1. Software Components**
-
+[[https://www.google.com/|text]]
 | Category                  | Component                                    | Description / Function                                                               | Source                                  |
 | **Frontend**              | `Streamlit`                                  | Builds the interactive web UI for the Internship Finder.                             | Python package                          |
 | **Backend**               | `FastAPI`                                    | Provides API endpoints for navigation, scraping, and LLM queries.                    | `main.py`, `backend_navigator.py`       |
