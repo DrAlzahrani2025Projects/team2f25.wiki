@@ -47,12 +47,6 @@
 
 **6. Course-Required Links (For Validation & Reference)**
 
-[[https://www.csusb.edu/cse/internships-careers|CSUSB Internship & Careers Page]]
-[[https://github.com/DrAlzahrani2025Projects/team2f25|GitHub Team Repository]]
-[[https://portswigger.net/burp/documentation/desktop|Burp Suite Docs]]
-[[https://www.zaproxy.org/|OWASP ZAP Docs]]
-[[https://docs.docker.com/scout|Docker Scout Docs]]
-[[https://cs.gmu.edu/~rpettit/files/project/SRS-template.doc|SRS Template (GMU)]]
 
 **7. Team Composition (from Project Guidelines)**
 
