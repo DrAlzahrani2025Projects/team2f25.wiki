@@ -26,7 +26,6 @@
 | **Version Control** | GitHub                       | Required for storing all project code, documentation, and Docker setup.      |
 | **Deployment**      | CSUSB CSE Web Server         | Target deployment: `https://sec.cse.csusb.edu/team4f25` (Internship Finder). |
 | **IDE**             | Visual Studio Code           | Recommended IDE for Python + Docker development.                             |
-| **Collaboration**   | Slack / Zoom / Google Sheets | Used for team communication and progress tracking.                           |
 
 **4. Hardware / Environment**
 
