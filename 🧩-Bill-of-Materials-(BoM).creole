@@ -4,7 +4,7 @@
 | **Frontend**              | Streamlit                                  | Builds the interactive web UI for the Internship Finder.                             | Python package                          |
 | **Backend**               | FastAPI                                    | Provides API endpoints for navigation, scraping, and LLM queries.                    | main.py, backend_navigator.py       |
 | **Scraping & Automation** | Playwright                                 | Handles dynamic web scraping (JS-heavy pages).                                       | playwright_fetcher.py, scraper.py   |
-|                           | BeautifulSoup4                             | Parses HTML content to extract links and text.                                       | scraper.py, playwright_fetcher.py   |
+| **HTML Parsing**                   | BeautifulSoup4                             | Parses HTML content to extract links and text.                                       | scraper.py, playwright_fetcher.py   |
 | **LLM Integration**       | LangChain + langchain_ollama             | Interfaces with local Ollama LLM models for reasoning, extraction, and conversation. | All major scripts                       |
 | **Data Management**       | Pandas                                     | Manages scraped internship data, caching, and CSV/Parquet output.                    | scraper.py, app.py                  |
 | **Containerization**      | Docker                                     | Containerizes the web app for deployment.                                            | Dockerfile, entrypoint.sh           |
