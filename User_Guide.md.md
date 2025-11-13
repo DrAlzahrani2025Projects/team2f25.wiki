@@ -32,41 +32,117 @@ To run the app locally with Docker, you need:
 
 ---
 
-##  Run with Docker
+##  Running the Application
 The repository includes a production-ready Dockerfile that sets a base URL path for easy hosting.
 
-### Build and Run (PowerShell)
-```powershell
-# From the repo root
-docker build -f docker/Dockerfile -t team2f25-streamlit .
-
-docker run -d `
-  -p 5002:5002 `
-  --name team2f25 `
-  team2f25-streamlit
-```
-Open in browser: **http://localhost:5002/team2f25**
+Follow these steps to build and run the **CSUSB Internship Finder** app from scratch on your local machine.  
+This method ensures a clean setup, even if you’ve previously cloned or run the project.
 
 ---
 
-### Stop and Remove the Container
-```powershell
-docker stop team2f25
-docker rm team2f25
-```
+## 🧹 Step 1: Remove any old version
 
-### Optional Cleanup
-```powershell
-docker rmi team2f25-streamlit
+If you already have the `team2f25` folder, delete it to avoid conflicts.
+
+```bash
+rm -rf team2f25
 ```
 
 ---
 
-### Using the Provided Bash Scripts
-(For Linux/macOS or Windows via WSL/Git Bash)
+## 📥 Step 2: Clone the repository
 
-- `scripts/startup.sh` — Builds and runs the container  
-- `scripts/cleanup.sh` — Stops and removes the container/image (`--hard` also removes ./data)
+Download the latest version of the project from GitHub.
+
+```bash
+git clone https://github.com/DrAlzahrani2025Projects/team2f25.git
+```
+
+---
+
+## 📂 Step 3: Go to the project directory
+
+```bash
+cd team2f25
+```
+
+---
+
+## 🔄 Step 4: Update to the latest code
+
+Make sure your local copy is fully up to date.
+
+```bash
+git pull origin main
+```
+
+---
+
+## ⚙️ Step 5: Make scripts executable
+
+Only required once — allows the helper scripts to run properly.  
+*(Windows users: run this in Git Bash or WSL.)*
+
+```bash
+chmod +x scripts/startup.sh scripts/cleanup.sh
+```
+
+---
+
+## ▶️ Step 6: Build and start the Docker container
+
+This automatically builds, starts, and runs the app inside Docker.
+
+```bash
+./scripts/startup.sh
+```
+
+Docker will:
+- Build the container image  
+- Start the Streamlit web app  
+- Expose it on port 5002  
+
+---
+
+## 🌐 Step 7: Access the app
+
+Once the container starts successfully, open your browser and go to:
+
+**Local URL:**  
+👉 [http://localhost:5002/team2f25](http://localhost:5002/team2f25)
+
+You’ll see the **CSUSB Internship Finder** chat interface — start typing to search for internships!
+
+---
+
+## 🧹 Step 8: Stop and clean up
+
+When you’re done, stop and remove the running container:
+
+```bash
+./scripts/cleanup.sh
+```
+
+To fully remove all images and cached data:
+
+```bash
+./scripts/cleanup.sh --hard
+```
+
+---
+
+## 🌎 Hosted Version (no setup required)
+
+You can also use the version hosted on the CSUSB CSE server:
+
+👉 **https://sec.cse.csusb.edu/team2f25**
+
+---
+
+##  Google Colab Notebook
+
+Try the project interactively in Google Colab:  
+ [Open in Colab](https://colab.research.google.com/drive/1ziLOvU7CpqMwhXzOjQ0TL9gU5D9jNCgo#scrollTo=CByYPUtDGy-L)
 
 ---
 
