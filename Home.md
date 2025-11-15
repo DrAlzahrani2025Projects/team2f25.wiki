@@ -7,6 +7,8 @@
 - [User Guide](User_Guide.md)  
   Step-by-step instructions for installing, configuring, and using the application.
 
+- [Architecture Diagram](Architecture_Diagram.md)  
+  Visual representation of the system’s components, data flow, and interactions.
 
 ---
 
