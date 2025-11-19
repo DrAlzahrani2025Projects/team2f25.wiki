@@ -1,1 +1,2 @@
-<img width="2425" height="874" alt="CSE_6550_AD" src="https://github.com/user-attachments/assets/e2dc94c4-77cc-40e6-b164-231d43c4a57a" />
+
+<img width="848" height="303" alt="Screenshot 2025-11-19 at 10 54 18 AM" src="https://github.com/user-attachments/assets/cb61a089-c95e-4ef2-8325-f886bf8c2047" />
