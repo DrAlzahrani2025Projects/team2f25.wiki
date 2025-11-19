@@ -1,189 +1,298 @@
-# 🐳 Docker Setup Guide — CSUSB Internship Finder (team2f25)
+#  Docker Guide — CSUSB Internship Finder (team2f25)
 
-This guide walks you through installing Docker, building the image, running the container, and managing updates for the **CSUSB Internship Finder**.
+This guide provides full Docker instructions for building, running, testing, and maintaining the **CSUSB Internship Finder** web app.
 
 ---
 
-## 1) Prerequisites
+## Overview
 
-- **Docker Desktop** installed and running  
-  - Windows: use **WSL2** (recommended) or Git Bash for shell commands  
-- **Git** installed (to clone the repo)  
-- Internet connection
+This project includes:
 
-Verify Docker is working:
+- **Dockerfile** — Main Streamlit app (production)
+- **Dockerfile.test** — Test container (unit/integration tests)
+- **Helper scripts** — Easy setup and cleanup (`scripts/startup.sh`, `scripts/cleanup.sh`)
+
+---
+
+## Production Container (Dockerfile)
+
+### Build
+
 ```bash
-docker --version
-docker info
+docker build -f docker/Dockerfile -t team2f25-streamlit .
+```
+
+### Run
+
+```bash
+# Default configuration
+docker run -d -p 5002:5002 --name team2f25 team2f25-streamlit
+```
+
+### Access
+
+Open your browser:  
+👉 **http://localhost:5002/team2f25**
+
+---
+
+## Test Container (Dockerfile.test)
+
+### Build
+
+```bash
+docker build -f docker/Dockerfile.test -t team2f25-tests .
+```
+
+### Run Tests
+
+```bash
+# Run unit tests (default)
+docker run --rm team2f25-tests
+
+# Run integration tests
+docker run --rm -e API_KEY="your-key" team2f25-tests pytest tests/integration
+
+# Run end-to-end (E2E) tests
+docker run --rm -e API_KEY="your-key" team2f25-tests pytest tests/e2e
+
+# Run all tests
+docker run --rm -e API_KEY="your-key" team2f25-tests pytest tests
+```
+
+### Verbose and Debug Modes
+
+```bash
+# Verbose test output
+docker run --rm team2f25-tests pytest -vv
+
+# Show print() statements
+docker run --rm team2f25-tests pytest -s
+
+# Stop on first failure
+docker run --rm team2f25-tests pytest -x
+```
+
+### Generate Coverage Reports
+
+```bash
+# Terminal summary
+docker run --rm team2f25-tests pytest --cov=app --cov-report=term
+
+# Detailed missing coverage
+docker run --rm team2f25-tests pytest --cov=app --cov-report=term-missing
+
+# Save HTML coverage (requires volume mount)
+docker run --rm -v $(pwd)/htmlcov:/app/htmlcov   team2f25-tests pytest --cov=app --cov-report=html
 ```
 
 ---
 
-## 2) Get the Source Code (Clean Start)
+## Scripted Setup (Recommended)
 
-```bash
-rm -rf team2f25            # remove old copy if it exists
-git clone https://github.com/DrAlzahrani2025Projects/team2f25.git
-cd team2f25
-```
-
-(Optional) Make helper scripts executable (Linux/macOS/WSL/Git Bash):
-```bash
-chmod +x scripts/startup.sh scripts/cleanup.sh
-```
-
----
-
-## 3) (Option A) Build & Run with Scripts  ✅ *Easiest*
-
-This will build the image and start the container automatically.
+### Start the App
 
 ```bash
 ./scripts/startup.sh
 ```
 
-Access the app:
-- Local URL → **http://localhost:5002/team2f25**
+Accessible at → **http://localhost:5002/team2f25**
 
-Stop & clean up later:
+### Stop & Cleanup
+
 ```bash
-./scripts/cleanup.sh            # stop & remove container/image
-./scripts/cleanup.sh --hard     # also remove ./data if used
+./scripts/cleanup.sh
+```
+
+To also delete local data:
+```bash
+./scripts/cleanup.sh --hard
 ```
 
 ---
 
-## 4) (Option B) Build & Run Manually
+## Docker Compose (Optional)
 
-### Build the image
+Create a `docker-compose.yml` for easier orchestration:
+
+```yaml
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: team2f25-streamlit
+    ports:
+      - "5002:5002"
+    environment:
+      - PORT=5002
+      - BASE_URL=/team2f25
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+
+  tests:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.test
+    image: team2f25-tests
+    environment:
+      - API_KEY=${API_KEY}
+    command: pytest tests
+```
+
+### Usage
+
 ```bash
-docker build -f docker/Dockerfile -t team2f25-streamlit .
-```
+# Run app
+docker-compose up app
 
-### Run the container (PowerShell)
-```powershell
-docker run -d `
-  -p 5002:5002 `
-  --name team2f25 `
-  team2f25-streamlit
-```
+# Run tests
+docker-compose run --rm tests
 
-### Run the container (bash/zsh)
-```bash
-docker run -d   -p 5002:5002   --name team2f25   team2f25-streamlit
-```
+# Run specific test type
+docker-compose run --rm tests pytest tests/unit
 
-Open the app: **http://localhost:5002/team2f25**
+# Stop and cleanup
+docker-compose down
+```
 
 ---
 
-## 5) Configuration (Ports & Base Path)
+## Environment Variables
 
-Environment variables (optional):
-- `PORT` — internal port (default `5002`)
-- `BASE_URL` — base path (default `/team2f25`)
-
-**Example (PowerShell):**
-```powershell
-docker run -d `
-  -p 8080:5002 `
-  -e PORT=5002 `
-  -e BASE_URL="/internships" `
-  --name team2f25 `
-  team2f25-streamlit
-```
-Open → **http://localhost:8080/internships**
-
-**Example (bash/zsh):**
-```bash
-docker run -d   -p 8080:5002   -e PORT=5002   -e BASE_URL="/internships"   --name team2f25   team2f25-streamlit
-```
+| Variable | Required | Description | Default |
+|-----------|-----------|-------------|----------|
+| `PORT` | No | Internal app port | `5002` |
+| `BASE_URL` | No | Web path for app | `/team2f25` |
+| `API_KEY` | Optional | Used for integration or E2E tests | — |
 
 ---
 
-## 6) Managing the Container
+## Container Management
 
 ```bash
-# see running containers
+# List running containers
 docker ps
 
-# view logs
+# View logs
 docker logs -f team2f25
 
-# stop / start
+# Stop/start
 docker stop team2f25
 docker start team2f25
 
-# remove container
+# Remove container
 docker rm team2f25
 
-# remove image
+# Remove image
 docker rmi team2f25-streamlit
 ```
 
 ---
 
-## 7) Updating to the Latest Version
+## Updating the App
 
 ```bash
-# inside the repo
+# Pull latest code
 git pull origin main
 
-# rebuild & restart (manual)
+# Rebuild & restart
 docker stop team2f25 || true
 docker rm team2f25 || true
 docker build -f docker/Dockerfile -t team2f25-streamlit .
 docker run -d -p 5002:5002 --name team2f25 team2f25-streamlit
+```
 
-# or simply rerun the helper scripts
+Or simply rerun:
+```bash
 ./scripts/cleanup.sh
 ./scripts/startup.sh
 ```
 
 ---
 
-## 8) Common Issues & Fixes
+## Troubleshooting
 
-- **Port already in use (0.0.0.0:5002)**  
-  Use another host port: `-p 5003:5002`
-
-- **Permission denied on scripts (Windows)**  
-  Run in **Git Bash** or **WSL**, then: `chmod +x scripts/*.sh`
-
-- **Container exits immediately**  
-  Check logs: `docker logs team2f25`
-
-- **Cannot connect from other devices**  
-  Ensure you’re mapping the port and using the host IP: `http://<host-ip>:5002/team2f25`
-
----
-
-## 9) Quick Commands 
+### Port Already in Use
 
 ```bash
-# build
-docker build -f docker/Dockerfile -t team2f25-streamlit .
+docker run -d -p 5003:5002 --name team2f25 team2f25-streamlit
+```
 
-# run (default)
-docker run -d -p 5002:5002 --name team2f25 team2f25-streamlit
+### Permission Denied on Scripts
 
-# run (custom path/port)
-docker run -d -p 8080:5002   -e PORT=5002 -e BASE_URL="/internships"   --name team2f25 team2f25-streamlit
+On Windows:
+```bash
+chmod +x scripts/*.sh
+```
 
-# stop/remove
-docker stop team2f25 && docker rm team2f25
+### Container Exits Immediately
 
-# cleanup image
-docker rmi team2f25-streamlit
+```bash
+docker logs team2f25
+```
+
+### Integration Tests Skipped
+
+```bash
+# Ensure API_KEY is provided
+docker run --rm -e API_KEY="your-key" team2f25-tests pytest tests/integration
 ```
 
 ---
 
-## 10) Hosted & Colab (Alternative Access)
+## Best Practices
 
-- Hosted (CSUSB): **https://sec.cse.csusb.edu/team2f25**  
-- Colab: **https://colab.research.google.com/drive/1ziLOvU7CpqMwhXzOjQ0TL9gU5D9jNCgo#scrollTo=CByYPUtDGy-L**
+1. **Build once:**
+   ```bash
+   docker build -f docker/Dockerfile -t team2f25-streamlit .
+   docker build -f docker/Dockerfile.test -t team2f25-tests .
+   ```
+
+2. **Run unit tests frequently:**
+   ```bash
+   docker run --rm team2f25-tests
+   ```
+
+3. **Run integration tests before pushing changes:**
+   ```bash
+   docker run --rm -e API_KEY="your-key" team2f25-tests pytest tests
+   ```
+
+4. **Test the app locally:**
+   ```bash
+   docker run -d -p 5002:5002 --name team2f25 team2f25-streamlit
+   ```
 
 ---
 
+## Quick Reference
 
+```bash
+# Production
+docker build -f docker/Dockerfile -t team2f25-streamlit .
+docker run -d -p 5002:5002 --name team2f25 team2f25-streamlit
+
+# Tests (unit)
+docker build -f docker/Dockerfile.test -t team2f25-tests .
+docker run --rm team2f25-tests
+
+# Tests (integration)
+docker run --rm -e API_KEY="key" team2f25-tests pytest tests/integration
+
+# Tests (all)
+docker run --rm -e API_KEY="key" team2f25-tests pytest tests
+
+# Cleanup
+docker system prune -a
+```
+
+---
+
+## Hosted Access
+
+- **CSUSB Hosted:** [https://sec.cse.csusb.edu/team2f25](https://sec.cse.csusb.edu/team2f25)  
+- **Google Colab:** [https://colab.research.google.com/drive/1ziLOvU7CpqMwhXzOjQ0TL9gU5D9jNCgo#scrollTo=CByYPUtDGy-L](https://colab.research.google.com/drive/1ziLOvU7CpqMwhXzOjQ0TL9gU5D9jNCgo#scrollTo=CByYPUtDGy-L)
